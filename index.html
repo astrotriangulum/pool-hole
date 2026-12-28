@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>:3</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body{margin: 5%; background-color: rgb(0, 4, 26); color: white;font-family: georgia, serif; font-size: 1.2rem;}
+            .end{margin: 22px 3px 0; color:cadetblue; font-size: 15px; line-height: 1.5; text-align: center;}
+            .intera{padding: 30px; border: 1px solid rgba(174,211,235,.8); margin: 0 20% 0 20%;border-radius: 26px; background: rgba(13, 16, 56, 0.86);}
+            .idk {
+                display: flex; justify-content: space-between; align-items: baseline;
+                flex-wrap: wrap; gap: 8px 16px; margin-bottom: 12px;
+            }
+            label { font-weight: 800; }
+            output{color: #347da9; font-weight: 850;}
+            input[type="range"] {width: 100%; accent-color: white;}
+            .ZOOM{display: flex; justify-content: space-between; gap: 10px;color: whitesmoke; font-size: 15px; }
+            .VIEWSIZE {display: flex; justify-content: space-between; align-items: end;flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 12px;}
+            .VIEWSIZE small{display: block; color: whitesmoke; font-size: 22px;  letter-spacing: .1em;}
+            .VIEWSIZE strong{display: block; margin-top: 4px; color: #347da9; font-size: 50px; letter-spacing: -.04em;}
+            .deScope {position: relative; overflow: hidden; width: 100%; aspect-ratio: 1 / 1;border: 1px solid #cfe5f3; border-radius: 22px;
+                background: radial-gradient(circle at 76% 48%, #d9efff 0, #eaf7ff 48%, #e3f2fc 100%);}
+            svg {display: block; width: 100%; height: 100%;}
+            .faxxbutbetter{display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;}
+            .factz{padding: 17px; border-radius: 16px; background: white;border: 1px solid #e0eff8; transition: background 1s ease;}
+            .factz span{display: block; color: black; font-size: .75rem; font-weight: 800; letter-spacing: .08em;}
+            .factz strong{ display: block; margin-top: 7px; font-size: 20px;} 
+            .factz:hover{background: #015488;}
+            @media (max-width: 580px) {
+            body{padding: 26px 13px;}
+            .faxxbutbetter{grid-template-columns: 1fr;}
+            .deScope { border-radius: 17px; }
+            }
+        </style>
+    </head>
+    <body>
+        <header style="text-align: center; margin: 10px auto 28px;">
+           <h1>How Big is a Billiard Ball Compared to the Black Hole at the Center of Our Galaxy?</h1>
+           <p>Well, of course the billiard ball is very very very very very very very... SMALL compared to Sagittarius A*.
+            But to see how huge the size difference is, you can use the slider below :3
+           </p>
+        </header>
+        <section class="intera">
+            <div class="idk">
+                <label for="fov">Widen your field of view</label>
+                <output id="valueofview" for="fov">85.7 mm across</output>
+            </div>
+            <input id="fov" type="range" min="0" max="100" value="0" step="0.1">
+            <div class="ZOOM"><span>ZOOM IN</span><span>ZOOM OUT</span></div>
+            <div class="VIEWSIZE">
+                <div><small>VIEW</small><strong id="viewbutbig">85.7 mm</strong></div>
+            </div>
+            <div class="deScope">
+                <svg id="sceneoolalala" viewBox="-0.65 -0.65 1.3 1.3" role="img" preserveAspectRatio="xMidYMid meet">
+                    <g>
+                        <circle cx="0" cy="0" r="0.5" fill="#000000"/>
+                        <circle cx="0" cy="0" r=".16" fill="#ffffff"/>
+                        <text x="0" y=".075" text-anchor="middle" fill="#000000" font-size=".19" font-weight="900">8</text>
+                    </g>
+                    <g>
+                        <circle cx="555527530621" cy="0" r="222211010248.5" fill="#100f1c"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="faxxbutbetter">
+                <div class="factz"><span>EVENT HORIZON DIAMETER</span><strong> 25.4 million km (approximately)</strong></div>
+                <div class="factz"><span>STANDARD POOL BALL DIAMETER</span><strong> 57.15 mm</strong></div>
+            </div>
+        </section>
+        <p class="end">
+            How is Sagittarius A*'s size estimated in this explorablee? Well Sagittarius A* has a mass of about 4.3 million Suns.
+            By using the Schwarzschild estimate, <em>R</em><sub>s</sub> = 2<em>GM</em>/<em>c</em>²,
+            its event-horizon diameter is calculated to be approximately 25.4 million km. Note that this is just a simplified black-hole estimate.
+        </p>
+        <script>
+            const slider = document.getElementById("fov");
+            const sceneoolalala = document.getElementById("sceneoolalala");
+            const valueofview = document.getElementById("valueofview");
+            const viewbutbig = document.getElementById("viewbutbig");
+            const ratio = 444422024497;
+            const minvi = 1.5;
+            const maxvi = ratio * 2.6; 
+
+            //this section was assisted by ChatGpt since I didn't really know how to make the slider work properly
+            function updateitrightnow() {
+                //start of ai assisted code
+                const t = Number(slider.value) / 100;
+                const fov = minvi * (maxvi / minvi) ** t;
+                const km = fov * 57.15 / 1e6;
+                const label = km < 0.001 ? `${(fov * 57.15).toFixed(1)} mm` :
+                                km < 1e6 ? `${Math.round(km).toLocaleString()} km` :
+                                `${(km / 1e6).toFixed(2)} million km`;
+                sceneoolalala.setAttribute("viewBox", `${-fov / 2} ${-fov / 2} ${fov} ${fov}`);
+                valueofview.textContent = `${label} across`;
+                //end of ai assisted code
+                viewbutbig.textContent = label;
+            }
+            slider.addEventListener("input", updateitrightnow);
+            updateitrightnow();
+        </script>
+    </body>
+</html>
